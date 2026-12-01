@@ -367,6 +367,12 @@ ${TestDefaultDiagram}
     `)
   })
 
+  test('uses the `appendix` config if set', async () => {
+    await transformMd(TestDefaultMd, { appendix: true })
+
+    expectD2ToHaveBeenCalledWithArg('--force-appendix')
+  })
+
   test('uses the `appendix` attribute if specified', async () => {
     await transformMd(`\`\`\`d2 appendix=true
 ${TestDefaultDiagram}

@@ -86,7 +86,7 @@ async function generateD2BinaryDiagram(
     )
   }
 
-  if ((config.appendix && attributes.appendix) || attributes.appendix) {
+  if (attributes.appendix ?? config.appendix) {
     extraArgs.push(`--force-appendix`)
   }
 
@@ -151,7 +151,7 @@ async function generateD2jsDiagram(
       options.fontSemibold = await getD2jsFont('semibold', config.root, config.fonts.semibold)
     }
 
-    if ((config.appendix && attributes.appendix) || attributes.appendix) {
+    if (attributes.appendix ?? config.appendix) {
       options.forceAppendix = true
     }
 
