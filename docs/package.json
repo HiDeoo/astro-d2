@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
+    "@hideoo/starlight-plugins-docs-components": "^0.5.0",
     "astro": "^7.4.13",
     "astro-d2": "workspace:*",
     "sharp": "^0.35.5"
