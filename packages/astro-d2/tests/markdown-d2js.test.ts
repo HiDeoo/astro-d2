@@ -544,11 +544,11 @@ function expectD2jsToHaveBeenNthCalledWith(
     fs: { [path]: input },
     inputPath: path,
     options: {
-      darkThemeID: Number.parseInt(config.theme.dark || '-1', 10),
+      darkThemeID: Math.trunc(Number(config.theme.dark || '-1')),
       layout: config.layout,
       pad: config.pad,
       sketch: config.sketch,
-      themeID: Number.parseInt(config.theme.default, 10),
+      themeID: Math.trunc(Number(config.theme.default)),
     },
   })
 }

@@ -11,7 +11,7 @@ import type { MarkdownAstroD2Config } from './markdown'
 const viewBoxRegex = /viewBox="\d+ \d+ (?<width>\d+) (?<height>\d+)"/
 
 // When using D2.js, we cache the loaded fonts to avoid reading them for each diagram.
-const jsFonts: Partial<Record<D2Font, Uint8Array>> = {}
+const jsFonts = new Map<D2Font, Uint8Array>()
 
 export async function isD2BinaryInstalled() {
   try {
@@ -86,7 +86,7 @@ async function generateD2BinaryDiagram(
     )
   }
 
-  if ((config.appendix && attributes.appendix !== false) || attributes.appendix === true) {
+  if ((config.appendix && attributes.appendix) || attributes.appendix) {
     extraArgs.push(`--force-appendix`)
   }
 
@@ -124,13 +124,13 @@ async function generateD2jsDiagram(
       layout: attributes.layout ?? config.layout,
       pad: attributes.pad ?? config.pad,
       sketch: (attributes.sketch === 'true' ? true : attributes.sketch) ?? config.sketch,
-      themeID: Number.parseInt(attributes.theme ?? config.theme.default, 10),
+      themeID: Math.trunc(Number(attributes.theme ?? config.theme.default)),
     }
 
     const darkTheme = attributes.darkTheme ?? config.theme.dark
-    if (darkTheme !== false) options.darkThemeID = Number.parseInt(darkTheme, 10)
+    if (darkTheme !== false) options.darkThemeID = Math.trunc(Number(darkTheme))
 
-    if (attributes.animateInterval) options.animateInterval = Number.parseInt(attributes.animateInterval, 10)
+    if (attributes.animateInterval) options.animateInterval = Math.trunc(Number(attributes.animateInterval))
 
     if (attributes.target !== undefined) options.target = attributes.target
     else if (attributes.animateInterval) options.target = '*'
@@ -151,7 +151,7 @@ async function generateD2jsDiagram(
       options.fontSemibold = await getD2jsFont('semibold', config.root, config.fonts.semibold)
     }
 
-    if ((config.appendix && attributes.appendix !== false) || attributes.appendix === true) {
+    if ((config.appendix && attributes.appendix) || attributes.appendix) {
       options.forceAppendix = true
     }
 
@@ -187,8 +187,8 @@ function getD2DiagramFromContent(content: string): D2Diagram | undefined {
     return
   }
 
-  const computedHeight = Number.parseInt(height, 10)
-  const computedWidth = Number.parseInt(width, 10)
+  const computedHeight = Number(height)
+  const computedWidth = Number(width)
 
   return { content, size: { height: computedHeight, width: computedWidth } }
 }
@@ -208,14 +208,16 @@ async function getD2BinaryVersion() {
 }
 
 async function getD2jsFont(font: D2Font, root: URL, fontPath: string): Promise<Uint8Array> {
-  if (jsFonts[font]) return jsFonts[font]
+  const cachedFont = jsFonts.get(font)
+  if (cachedFont) return cachedFont
 
   const buffer = await fs.readFile(path.join(url.fileURLToPath(root), fontPath))
 
   // Necessary when crossing the JS/WASM boundary.
-  jsFonts[font] = [...buffer] as unknown as Uint8Array
+  const jsFont = [...buffer] as unknown as Uint8Array
+  jsFonts.set(font, jsFont)
 
-  return jsFonts[font]
+  return jsFont
 }
 
 export interface D2Diagram {

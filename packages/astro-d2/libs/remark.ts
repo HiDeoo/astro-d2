@@ -30,7 +30,7 @@ export function remarkAstroD2(config: MarkdownAstroD2Config) {
         )
 
         if (parent && index !== undefined) {
-          parent.children.splice(index, 1, htmlNode)
+          parent.children[index] = htmlNode
         }
       }),
     )
