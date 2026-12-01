@@ -1,5 +1,23 @@
 # astro-d2
 
+## 0.15.0
+
+### Minor Changes
+
+- [#76](https://github.com/HiDeoo/astro-d2/pull/76) [`5dcf865`](https://github.com/HiDeoo/astro-d2/commit/5dcf865e35e93bfd021e345b8f0fb74d62c62605) Thanks [@HiDeoo](https://github.com/HiDeoo)! - ⚠️ **BREAKING CHANGE:** The minimum supported version of Astro is now v7.2.4.
+
+  Please update Astro and any other official integrations at the same time:
+
+  ```sh
+  npx @astrojs/upgrade
+  ```
+
+### Patch Changes
+
+- [#74](https://github.com/HiDeoo/astro-d2/pull/74) [`edd59b2`](https://github.com/HiDeoo/astro-d2/commit/edd59b2747d9e3bc9be4b8f9c63d4eeb3f748984) Thanks [@HiDeoo](https://github.com/HiDeoo)! - Fixes the `appendix` configuration option not being applied to diagrams without an `appendix` attribute.
+
+- [#76](https://github.com/HiDeoo/astro-d2/pull/76) [`5dcf865`](https://github.com/HiDeoo/astro-d2/commit/5dcf865e35e93bfd021e345b8f0fb74d62c62605) Thanks [@HiDeoo](https://github.com/HiDeoo)! - Fixes diagram images in MDX files not being processed by other plugins when using the Sätteri Markdown processor, e.g. [`starlight-image-zoom`](https://github.com/HiDeoo/starlight-image-zoom).
+
 ## 0.14.1
 
 ### Patch Changes
