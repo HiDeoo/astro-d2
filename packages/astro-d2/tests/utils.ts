@@ -75,5 +75,6 @@ async function transformMdWithSatteri(
     ],
   })
 
-  return html
+  // Normalize `<img>` elements to have a trailing slash for snapshot consistency.
+  return html.replaceAll(/<img ([^>]*[^/])>/g, '<img $1 />')
 }
