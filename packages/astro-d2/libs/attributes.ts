@@ -13,7 +13,7 @@ export const AttributesSchema = z
     appendix: z
       .union([z.literal('true'), z.literal('false')])
       .optional()
-      .transform((value) => value === 'true'),
+      .transform((value) => (value === undefined ? undefined : value === 'true')),
     /**
      * The dark theme to use for the diagram when the user's system preference is set to dark mode.
      *
