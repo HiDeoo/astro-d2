@@ -17,6 +17,7 @@
     "@d2lang/d2": "^0.1.34",
     "hast-util-from-html": "^2.0.3",
     "hast-util-to-html": "^9.0.5",
+    "property-information": "^7.2.0",
     "satteri": "^0.10.5",
     "unist-util-visit": "^5.1.0"
   },

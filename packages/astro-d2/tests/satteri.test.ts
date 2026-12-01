@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
-import { markdownToHtml, mdxToJs, type MdastPluginInput } from 'satteri'
+import type { Properties } from 'hast'
+import { defineHastPlugin, markdownToHtml, mdxToJs, type CompileOptions, type MdastPluginInput } from 'satteri'
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { AstroD2ConfigSchema } from '../config'
@@ -82,8 +83,45 @@ test('preserves inline SVG markup', async () => {
   expect(html).not.toContain('<p>')
 })
 
-test('preserves diagram markup in MDX', async () => {
+test('preserves inline SVG markup in MDX', async () => {
   const { code } = await mdxToJs(TestDefaultMd, {
+    fileURL: new URL('diagram.mdx', import.meta.url),
+    jsx: true,
+    mdastPlugins: [
+      satteriAstroD2({
+        ...AstroD2ConfigSchema.parse({ inline: true }),
+        base: '/',
+        publicDir: new URL('public/', import.meta.url),
+        root: new URL('..', import.meta.url),
+      }),
+    ],
+  })
+
+  expect(code).toContain('<Fragment set:html=')
+  expect(code).toContain('<title>Diagram</title>')
+})
+
+const compilers = [
+  { file: 'diagram.md', compile: (md: string, options: CompileOptions) => markdownToHtml(md, options) },
+  { file: 'diagram.mdx', compile: (md: string, options: CompileOptions) => mdxToJs(md, options) },
+]
+
+test.for(compilers)('exposes image diagrams to HAST plugins in $file', async ({ compile, file }) => {
+  const images = await getTestHastImages(compile, file, TestDefaultMd)
+
+  expect(images).toHaveLength(1)
+  expect(images[0]).toMatchObject({ alt: 'Diagram', src: '/d2/tests/diagram-0.svg' })
+})
+
+test.for(compilers)('exposes image diagram data attributes as HAST properties in $file', async ({ compile, file }) => {
+  const images = await getTestHastImages(compile, file, TestDefaultMd.replace('```d2', '```d2 data-zoom-off'))
+
+  expect(images[0]).toHaveProperty('dataZoomOff')
+})
+
+test('renders image diagram data attributes in MDX', async () => {
+  const { code } = await mdxToJs(TestDefaultMd.replace('```d2', '```d2 data-zoom-off'), {
+    elementAttributeNameCase: 'html',
     fileURL: new URL('diagram.mdx', import.meta.url),
     jsx: true,
     mdastPlugins: [
@@ -96,7 +134,39 @@ test('preserves diagram markup in MDX', async () => {
     ],
   })
 
-  expect(code).toContain(
-    `return <Fragment set:html='<img alt="Diagram" decoding="async" loading="lazy" src="/d2/tests/diagram-0.svg" width="128" height="64" />' />;`,
-  )
+  expect(code).toContain('data-zoom-off')
+  expect(code).not.toContain('dataZoomOff')
 })
+
+async function getTestHastImages(
+  compile: (md: string, options: CompileOptions) => unknown,
+  file: string,
+  md: string,
+): Promise<Properties[]> {
+  const images: Properties[] = []
+
+  await compile(md, {
+    fileURL: new URL(file, import.meta.url),
+    mdastPlugins: [
+      satteriAstroD2({
+        ...AstroD2ConfigSchema.parse({}),
+        base: '/',
+        publicDir: new URL('public/', import.meta.url),
+        root: new URL('..', import.meta.url),
+      }),
+    ],
+    hastPlugins: [
+      defineHastPlugin({
+        name: 'test-images',
+        element: {
+          filter: ['img'],
+          visit(node) {
+            images.push(node.properties)
+          },
+        },
+      }),
+    ],
+  })
+
+  return images
+}

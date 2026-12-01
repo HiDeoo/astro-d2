@@ -2,7 +2,7 @@ import type { Code, Parent, Root } from 'mdast'
 import { SKIP, visit } from 'unist-util-visit'
 import type { VFile } from 'vfile'
 
-import { renderD2Node, type MarkdownAstroD2Config } from './markdown'
+import { renderD2Node, toHtmlNode, type MarkdownAstroD2Config } from './markdown'
 
 export function remarkAstroD2(config: MarkdownAstroD2Config) {
   return async function transformer(tree: Root, file: VFile) {
@@ -22,15 +22,10 @@ export function remarkAstroD2(config: MarkdownAstroD2Config) {
 
     await Promise.all(
       d2Nodes.map(async ([node, { index, parent }], d2Index) => {
-        const htmlNode = await renderD2Node(
-          config,
-          node,
-          { cwd: file.cwd, path: file.history[0] ?? file.path },
-          d2Index,
-        )
+        const d2Node = await renderD2Node(config, node, { cwd: file.cwd, path: file.history[0] ?? file.path }, d2Index)
 
         if (parent && index !== undefined) {
-          parent.children[index] = htmlNode
+          parent.children[index] = toHtmlNode(d2Node)
         }
       }),
     )

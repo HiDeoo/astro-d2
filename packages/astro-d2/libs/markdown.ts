@@ -20,7 +20,7 @@ export async function renderD2Node(
   node: Code,
   file: MarkdownFile,
   nodeIndex: number,
-): Promise<Html> {
+): Promise<D2Node> {
   const outputPath = getOutputPaths(config, file, nodeIndex)
   const attributes = getAttributes(node.meta)
   let diagram: D2Diagram | undefined = undefined
@@ -41,8 +41,20 @@ export async function renderD2Node(
   }
 
   return (attributes.inline ?? config.inline)
-    ? makeHtmlSvgNode(attributes, diagram)
-    : makeHtmlImgNode(attributes, outputPath.imgPath, diagram?.size)
+    ? { type: 'svg', html: makeSvgHtml(attributes, diagram) }
+    : { type: 'img', attributes: makeImgAttributes(attributes, outputPath.imgPath, diagram?.size) }
+}
+
+export function toHtmlNode(node: D2Node): Html {
+  return {
+    type: 'html',
+    value:
+      node.type === 'svg'
+        ? node.html
+        : `<img ${Object.entries(node.attributes)
+            .map(([key, value]) => `${key}="${escapeHtmlAttribute(value)}"`)
+            .join(' ')} />`,
+  }
 }
 
 function getOutputPaths(config: MarkdownAstroD2Config, file: MarkdownFile, nodeIndex: number) {
@@ -57,7 +69,7 @@ function getOutputPaths(config: MarkdownAstroD2Config, file: MarkdownFile, nodeI
   }
 }
 
-function makeHtmlImgNode(attributes: DiagramAttributes, imgPath: string, size: D2Size): Html {
+function makeImgAttributes(attributes: DiagramAttributes, imgPath: string, size: D2Size) {
   const htmlAttributes: Record<string, string> = {
     alt: attributes.title,
     decoding: 'async',
@@ -68,15 +80,10 @@ function makeHtmlImgNode(attributes: DiagramAttributes, imgPath: string, size: D
 
   computeImgSize(htmlAttributes, attributes, size)
 
-  return {
-    type: 'html',
-    value: `<img ${Object.entries(htmlAttributes)
-      .map(([key, value]) => `${key}="${escapeHtmlAttribute(value)}"`)
-      .join(' ')} />`,
-  }
+  return htmlAttributes
 }
 
-function makeHtmlSvgNode(attributes: DiagramAttributes, diagram?: D2Diagram): Html {
+function makeSvgHtml(attributes: DiagramAttributes, diagram?: D2Diagram) {
   if (!diagram) {
     throwPluginError('Failed to retrieve the D2 diagram content for inline rendering.')
   }
@@ -101,10 +108,7 @@ function makeHtmlSvgNode(attributes: DiagramAttributes, diagram?: D2Diagram): Ht
     return EXIT
   })
 
-  return {
-    type: 'html',
-    value: toHtml(tree),
-  }
+  return toHtml(tree)
 }
 
 function computeImgSize(htmlAttributes: Record<string, string>, attributes: DiagramAttributes, size: D2Size) {
@@ -170,3 +174,15 @@ export interface MarkdownAstroD2Config extends AstroD2Config {
   publicDir: URL
   root: URL
 }
+
+interface D2ImgNode {
+  type: 'img'
+  attributes: Record<string, string>
+}
+
+interface D2SvgNode {
+  type: 'svg'
+  html: string
+}
+
+type D2Node = D2ImgNode | D2SvgNode
