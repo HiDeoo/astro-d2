@@ -2,8 +2,6 @@ import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 import astroD2 from 'astro-d2'
 
-import { expressiveCodeD2Plugin } from './src/libs/ec'
-
 const site =
   process.env['VERCEL_ENV'] !== 'production' && process.env['VERCEL_URL']
     ? `https://${process.env['VERCEL_URL']}`
@@ -17,7 +15,6 @@ export default defineConfig({
       editLink: {
         baseUrl: 'https://github.com/HiDeoo/astro-d2/edit/main/docs/',
       },
-      expressiveCode: { plugins: [expressiveCodeD2Plugin()] },
       head: [
         {
           tag: 'meta',

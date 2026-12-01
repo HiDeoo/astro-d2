@@ -151,6 +151,9 @@ importers:
       '@astrojs/starlight':
         specifier: ^0.43.2
         version: 0.43.2(astro@7.4.13(@types/node@24.12.0)(esbuild@0.28.1)(yaml@2.9.0))(supports-color@7.2.0)(typescript@6.0.3)
+      '@hideoo/starlight-plugins-docs-components':
+        specifier: ^0.5.0
+        version: 0.5.0(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@24.12.0)(esbuild@0.28.1)(yaml@2.9.0))(supports-color@7.2.0)(typescript@6.0.3))
       astro:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@24.12.0)(esbuild@0.28.1)(yaml@2.9.0)
@@ -205,6 +208,15 @@ importers:
         version: 4.1.0(@types/node@22.19.15)(vite@8.4.0(@types/node@22.19.15)(esbuild@0.28.1)(yaml@2.9.0))
 
 packages:
+
+  '@astro-community/astro-embed-twitter@0.5.11':
+    resolution: {integrity: sha512-6cmyQY4LVVJj6x7qC6XrhWcxNffLvR+QGE/iw5HTOtAn60AStr6u+IX2Txpy6N6bta0DLjGqhTBhkC3NxmVKJg==}
+
+  '@astro-community/astro-embed-utils@0.2.0':
+    resolution: {integrity: sha512-Ia70AMCFOUOSoaMfMaK7Ovk7VyIY4opwzBJoA6GeL+omkvpFwDbSWmA8MOiMF4gJC0j/1dgrEir+txIb+WvsCA==}
+
+  '@astro-community/astro-embed-youtube@0.5.10':
+    resolution: {integrity: sha512-hVlx77KQLjKzElVQnrU5znQ5/E60keVSAPrhuWvQQHuqva5auJtt8YBpOThkwDMuEKXjQybEF1/3C07RZ8MAOQ==}
 
   '@astrojs/astro2tsx@0.1.5':
     resolution: {integrity: sha512-nr5F1A+mQK5jJifwVNMXrfEDd9cGT+cZfG2+ceMYqubuAdHsr6dX0wzEF1m+zaajqyYyS7XaHDK2Y5x1AzTzmA==}
@@ -919,6 +931,11 @@ packages:
 
   '@hideoo/prettier-config@2.0.2':
     resolution: {integrity: sha512-AwLUzMiNEsk1tBO3wW2dQKMu9EH9C1qydBY8dx7cDSPnLzv/SrZXjhrn/G9tyR6E9wzm5W/QogktxbXkj6d5qQ==}
+
+  '@hideoo/starlight-plugins-docs-components@0.5.0':
+    resolution: {integrity: sha512-lHgu0GfBjwe9d9d5Zem4Sln+Qf0NWLGmB2r1PT2J7fdnHKpVK9FOpda3ynrZhyUFIcCvqfRuIjtNPPAGlFOaGA==}
+    peerDependencies:
+      '@astrojs/starlight': '>=0.38.0'
 
   '@hideoo/tsconfig@2.0.4':
     resolution: {integrity: sha512-40kUDhu8so1KVt84zORLWd9p4bSMpPpLjUtNfi7f3ADe0EEDxIHF7Q4gD0oqITDaRanwAxNsYKzONH/6odepNw==}
@@ -2888,6 +2905,9 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
+  lite-youtube-embed@0.3.5:
+    resolution: {integrity: sha512-UzZE5u/FICeV0FEGT6oSLMXLDGvvc0RWm45Q/heYD4i6zeECBf4cGDtkOqYju9D1vUdQ3Tu3bHH0Ez0w6BVP8Q==}
+
   local-pkg@1.2.1:
     resolution: {integrity: sha512-++gUqRDEvcnN6Zhqrr+y/CkVEHhlrR96vZn3nZZPYzMcBUyBtTKzB9NadClFIsIVSsu+3i9tfk/erqy9kAmt7Q==}
     engines: {node: '>=14'}
@@ -3600,6 +3620,17 @@ packages:
   stackback@0.0.2:
     resolution: {integrity: sha512-1XMJE5fQo1jGH6Y/7ebnwPOBEkIEnT4QF32d5R1+VXdXveM0IBMJt8zfaxX1P3QhVwrYe+576+jkANtSS2mBbw==}
 
+  starlight-package-managers@0.13.1:
+    resolution: {integrity: sha512-lD3hp+RBetHDWtOLa/rgG2cyLY4qV0GAWMl59hn++HkagcnFIkWT0oHsws2pMwBZHCO+iJ86jWRtSD4kfU6N3g==}
+    peerDependencies:
+      '@astrojs/starlight': '>=0.32.0'
+
+  starlight-showcases@0.3.2:
+    resolution: {integrity: sha512-PX+CDIaOkgmM+KxiD+OEF0NVppbbQia7iMZ1JeHnx0yyDkZCY6U6vtzoxpklhHU/JGHrmV6qj1qxzWS74SolqQ==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@astrojs/starlight': '>=0.30.0'
+
   std-env@4.0.0:
     resolution: {integrity: sha512-zUMPtQ/HBY3/50VbpkupYHbRroTRZJPRLvreamgErJVys0ceuzMkD44J/QjqhHjOzK42GQ3QZIeFG1OYfOtKqQ==}
 
@@ -4175,6 +4206,16 @@ packages:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
 snapshots:
+
+  '@astro-community/astro-embed-twitter@0.5.11':
+    dependencies:
+      '@astro-community/astro-embed-utils': 0.2.0
+
+  '@astro-community/astro-embed-utils@0.2.0': {}
+
+  '@astro-community/astro-embed-youtube@0.5.10':
+    dependencies:
+      lite-youtube-embed: 0.3.5
 
   '@astrojs/astro2tsx@0.1.5':
     dependencies:
@@ -4913,6 +4954,12 @@ snapshots:
       - typescript
 
   '@hideoo/prettier-config@2.0.2': {}
+
+  '@hideoo/starlight-plugins-docs-components@0.5.0(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@24.12.0)(esbuild@0.28.1)(yaml@2.9.0))(supports-color@7.2.0)(typescript@6.0.3))':
+    dependencies:
+      '@astrojs/starlight': 0.43.2(astro@7.4.13(@types/node@24.12.0)(esbuild@0.28.1)(yaml@2.9.0))(supports-color@7.2.0)(typescript@6.0.3)
+      starlight-package-managers: 0.13.1(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@24.12.0)(esbuild@0.28.1)(yaml@2.9.0))(supports-color@7.2.0)(typescript@6.0.3))
+      starlight-showcases: 0.3.2(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@24.12.0)(esbuild@0.28.1)(yaml@2.9.0))(supports-color@7.2.0)(typescript@6.0.3))
 
   '@hideoo/tsconfig@2.0.4': {}
 
@@ -7128,6 +7175,8 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
+  lite-youtube-embed@0.3.5: {}
+
   local-pkg@1.2.1:
     dependencies:
       mlly: 1.8.1
@@ -8015,6 +8064,16 @@ snapshots:
   stable-hash-x@0.2.0: {}
 
   stackback@0.0.2: {}
+
+  starlight-package-managers@0.13.1(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@24.12.0)(esbuild@0.28.1)(yaml@2.9.0))(supports-color@7.2.0)(typescript@6.0.3)):
+    dependencies:
+      '@astrojs/starlight': 0.43.2(astro@7.4.13(@types/node@24.12.0)(esbuild@0.28.1)(yaml@2.9.0))(supports-color@7.2.0)(typescript@6.0.3)
+
+  starlight-showcases@0.3.2(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@24.12.0)(esbuild@0.28.1)(yaml@2.9.0))(supports-color@7.2.0)(typescript@6.0.3)):
+    dependencies:
+      '@astro-community/astro-embed-twitter': 0.5.11
+      '@astro-community/astro-embed-youtube': 0.5.10
+      '@astrojs/starlight': 0.43.2(astro@7.4.13(@types/node@24.12.0)(esbuild@0.28.1)(yaml@2.9.0))(supports-color@7.2.0)(typescript@6.0.3)
 
   std-env@4.0.0: {}
 
