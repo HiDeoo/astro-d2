@@ -122,7 +122,7 @@ function computeImgSize(htmlAttributes: Record<string, string>, attributes: Diag
 }
 
 function computeSvgSize(node: Element, attributes: DiagramAttributes, size: D2Size) {
-  if (!attributes.width || !size) return
+  if (!size || !attributes.width) return
 
   const aspectRatio = size.height / size.width
 
