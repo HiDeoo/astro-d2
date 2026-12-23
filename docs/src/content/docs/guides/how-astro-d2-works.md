@@ -23,6 +23,7 @@ The `d2` directory name used in the above description can be modified using the 
 
 When deploying your Astro site, you will need to ensure that the D2 binary is available on the deployment platform.
 D2 can be [installed](https://github.com/terrastruct/d2/blob/master/docs/INSTALL.md) on many platforms, including Windows, macOS, and Linux using different methods such as various package managers, Docker, or manual installation.
+If you are building your project with GitHub Actions, you can use the official [`setup-d2` action](https://github.com/d2lang/setup-d2) to install D2.
 
 On some deployment platforms, the D2 binary might not be available or may be difficult to install.
 In such cases, you can use the [`skipGeneration` configuration option](/configuration/#skipgeneration) to disable the generation of diagrams on specific platforms.
