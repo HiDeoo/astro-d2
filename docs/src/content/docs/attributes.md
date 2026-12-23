@@ -47,6 +47,22 @@ x -> y
 ```
 ````
 
+### `sequenceWidth`
+
+**Example**: [Sequence width attribute](/examples/attributes/sequence-width/)
+
+The maximum width (in pixels), including the [padding](#pad), that a [sequence diagram](https://d2lang.com/tour/sequence-diagrams/#fit-a-column) should fit in by wrapping message labels and notes.
+This attribute only applies to diagrams using `layout: sequence` at the root.
+
+````md title="src/content/docs/example.md" "sequenceWidth=500"
+```d2 sequenceWidth=500
+layout: sequence
+
+Alice -> Bob: What should I use to create diagrams in my Astro project?
+Bob -> Alice: The Astro D2 integration
+```
+````
+
 ### `theme`
 
 **Example**: [Theme attribute](/examples/attributes/theme/)

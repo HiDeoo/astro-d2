@@ -49,6 +49,14 @@ export const AttributesSchema = z
      */
     pad: z.coerce.number().optional(),
     /**
+     * The maximum width (in pixels) of a sequence diagram, including the padding.
+     * D2 wraps message labels and notes to fit.
+     * This attribute only applies to diagrams using `layout: sequence` at the root.
+     *
+     * @see https://d2lang.com/tour/sequence-diagrams/#fit-a-column
+     */
+    sequenceWidth: z.coerce.number().optional(),
+    /**
      * Overrides the global `sketch` configuration for the diagram.
      */
     sketch: z

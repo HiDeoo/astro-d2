@@ -64,6 +64,10 @@ async function generateD2BinaryDiagram(
     extraArgs.push(`--animate-duration=${attributes.animateDuration}`)
   }
 
+  if (attributes.sequenceWidth !== undefined) {
+    extraArgs.push(`--sequence-width=${attributes.sequenceWidth}`)
+  }
+
   if (attributes.target !== undefined) {
     extraArgs.push(`--target=${attributes.target}`)
   }
@@ -136,6 +140,8 @@ async function generateD2jsDiagram(
 
     if (attributes.animateInterval) options.animateInterval = Math.trunc(Number(attributes.animateInterval))
     if (attributes.animateDuration) options.animateDuration = Math.trunc(Number(attributes.animateDuration))
+
+    if (attributes.sequenceWidth !== undefined) options.sequenceWidth = attributes.sequenceWidth
 
     if (attributes.target !== undefined) options.target = attributes.target
     else if (attributes.animateInterval) options.target = '*'
