@@ -17,11 +17,9 @@ svg.raw = TestD2Svg
 vi.mock(import('@d2lang/d2'), () => {
   const D2 = vi.fn()
   // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-  D2.prototype.compile = vi.fn().mockResolvedValue({})
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
   D2.prototype.dispose = vi.fn().mockResolvedValue(undefined)
   // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-  D2.prototype.render = vi.fn().mockImplementation(() => svg.raw)
+  D2.prototype.renderSVG = vi.fn().mockImplementation(() => svg.raw)
   return { D2 }
 })
 
@@ -532,8 +530,7 @@ test('reuses a single D2 instance', async () => {
   ])
 
   expect(D2).toHaveBeenCalledTimes(1)
-  expect(d2.compile).toHaveBeenCalledTimes(2)
-  expect(d2.render).toHaveBeenCalledTimes(2)
+  expect(d2.renderSVG).toHaveBeenCalledTimes(2)
   expect(d2.dispose).not.toHaveBeenCalled()
 
   await disposeD2js(config)
@@ -550,8 +547,7 @@ test('reuses a single D2 instance', async () => {
 })
 
 function expectD2jsToHaveBeenCalledTimes(times: number) {
-  expect(d2.compile).toHaveBeenCalledTimes(times)
-  expect(d2.render).toHaveBeenCalledTimes(times)
+  expect(d2.renderSVG).toHaveBeenCalledTimes(times)
 }
 
 function expectD2jsToHaveBeenNthCalledWith(
@@ -569,7 +565,7 @@ function expectD2jsToHaveBeenNthCalledWith(
       : new URL(`public/${config.output}/tests/index-${diagramIndex}.svg`, import.meta.url),
   )
 
-  expect(d2.compile).toHaveBeenNthCalledWith(nth, {
+  expect(d2.renderSVG).toHaveBeenNthCalledWith(nth, {
     fs: { [path]: input },
     inputPath: path,
     options: {
@@ -591,7 +587,7 @@ function expectD2jsToHaveBeenCalledWithOption(name: keyof CompileOptions, value:
 }
 
 function getD2jsCompileOptions() {
-  const request = vi.mocked(d2.compile).mock.lastCall?.[0]
+  const request = vi.mocked(d2.renderSVG).mock.lastCall?.[0]
 
   assert(request !== undefined && typeof request !== 'string', 'Expected a compile request object.')
   assert(request.options !== undefined, 'Expected request compile options.')

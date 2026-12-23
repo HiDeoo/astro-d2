@@ -163,8 +163,7 @@ async function generateD2jsDiagram(
     const request: CompileRequest = { fs: { [outputPath]: input }, inputPath: outputPath, options }
 
     const d2 = (config.d2js ??= new D2())
-    const response = await d2.compile(request)
-    const content = await d2.render(response.diagram, response.renderOptions)
+    const content = await d2.renderSVG(request)
 
     await fs.mkdir(path.dirname(outputPath), { recursive: true })
     await fs.writeFile(outputPath, content)
