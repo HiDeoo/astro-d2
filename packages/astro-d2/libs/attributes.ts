@@ -3,6 +3,10 @@ import { z } from 'astro/zod'
 export const AttributesSchema = z
   .object({
     /**
+     * The duration (in milliseconds) of each transition between boards when using the `animateInterval` attribute.
+     */
+    animateDuration: z.string().optional(),
+    /**
      * When specified, the diagram will package multiple boards as 1 SVG which transitions through each board at the
      * specified interval (in milliseconds).
      */
@@ -44,6 +48,14 @@ export const AttributesSchema = z
      * Overrides the global `pad` configuration for the diagram.
      */
     pad: z.coerce.number().optional(),
+    /**
+     * The maximum width (in pixels) of a sequence diagram, including the padding.
+     * D2 wraps message labels and notes to fit.
+     * This attribute only applies to diagrams using `layout: sequence` at the root.
+     *
+     * @see https://d2lang.com/tour/sequence-diagrams/#fit-a-column
+     */
+    sequenceWidth: z.coerce.number().optional(),
     /**
      * Overrides the global `sketch` configuration for the diagram.
      */

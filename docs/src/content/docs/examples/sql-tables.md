@@ -10,14 +10,14 @@ The Astro D2 integration can be used to create diagrams representing [SQL tables
 ```d2
 Cloud: {
   events: {
-    shape: sql_table
-    id: int {constraint: primary_key}
+    shape: sql-table
+    id: int {constraint: primary-key}
   }
 
   pages: {
-    shape: sql_table
-    id: int {constraint: primary_key}
-    event: int {constraint: foreign_key}
+    shape: sql-table
+    id: int {constraint: primary-key}
+    event: int {constraint: foreign-key}
     content: blob
   }
   pages.event -> events.id
@@ -32,14 +32,14 @@ The above code block will be rendered as the following diagram:
 ```d2
 Cloud: {
   events: {
-    shape: sql_table
-    id: int {constraint: primary_key}
+    shape: sql-table
+    id: int {constraint: primary-key}
   }
 
   pages: {
-    shape: sql_table
-    id: int {constraint: primary_key}
-    event: int {constraint: foreign_key}
+    shape: sql-table
+    id: int {constraint: primary-key}
+    event: int {constraint: foreign-key}
     content: blob
   }
   pages.event -> events.id

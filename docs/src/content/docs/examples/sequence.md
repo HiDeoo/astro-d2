@@ -8,7 +8,7 @@ The Astro D2 integration can be used to create [sequence diagrams](https://d2lan
 
 ````md title="src/content/docs/example.md"
 ```d2
-shape: sequence_diagram
+layout: sequence
 
 Alice -> Bob: What should I use to create diagrams?
 Bob -> Alice: The Astro D2 integration
@@ -18,8 +18,8 @@ Bob -> Alice: The Astro D2 integration
 The above code block will be rendered as the following diagram:
 
 ```d2
-shape: sequence_diagram
+layout: sequence
 
 Alice -> Bob: What should I use to create diagrams?
-Bob -> Alice: D2
+Bob -> Alice: The Astro D2 integration
 ```

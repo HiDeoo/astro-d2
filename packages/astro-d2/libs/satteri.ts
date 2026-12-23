@@ -10,6 +10,7 @@ export function satteriAstroD2(config: MarkdownAstroD2Config): MdastPluginDefini
 
   return defineMdastPlugin({
     name: 'astro-d2',
+    options: { position: true },
     async code(node, ctx) {
       if (!ctx.fileURL) return
       if (node.lang !== 'd2') return

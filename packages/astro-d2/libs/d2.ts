@@ -60,6 +60,14 @@ async function generateD2BinaryDiagram(
     extraArgs.push(`--animate-interval=${attributes.animateInterval}`)
   }
 
+  if (attributes.animateDuration) {
+    extraArgs.push(`--animate-duration=${attributes.animateDuration}`)
+  }
+
+  if (attributes.sequenceWidth !== undefined) {
+    extraArgs.push(`--sequence-width=${attributes.sequenceWidth}`)
+  }
+
   if (attributes.target !== undefined) {
     extraArgs.push(`--target=${attributes.target}`)
   }
@@ -122,15 +130,19 @@ async function generateD2jsDiagram(
   try {
     const options: CompileOptions = {
       layout: attributes.layout ?? config.layout,
+      layoutCache: true,
       pad: attributes.pad ?? config.pad,
       sketch: (attributes.sketch === 'true' ? true : attributes.sketch) ?? config.sketch,
-      themeID: Math.trunc(Number(attributes.theme ?? config.theme.default)),
+      themeID: getD2jsThemeID(attributes.theme ?? config.theme.default),
     }
 
     const darkTheme = attributes.darkTheme ?? config.theme.dark
-    if (darkTheme !== false) options.darkThemeID = Math.trunc(Number(darkTheme))
+    if (darkTheme !== false) options.darkThemeID = getD2jsThemeID(darkTheme)
 
     if (attributes.animateInterval) options.animateInterval = Math.trunc(Number(attributes.animateInterval))
+    if (attributes.animateDuration) options.animateDuration = Math.trunc(Number(attributes.animateDuration))
+
+    if (attributes.sequenceWidth !== undefined) options.sequenceWidth = attributes.sequenceWidth
 
     if (attributes.target !== undefined) options.target = attributes.target
     else if (attributes.animateInterval) options.target = '*'
@@ -158,8 +170,7 @@ async function generateD2jsDiagram(
     const request: CompileRequest = { fs: { [outputPath]: input }, inputPath: outputPath, options }
 
     const d2 = (config.d2js ??= new D2())
-    const response = await d2.compile(request)
-    const content = await d2.render(response.diagram, response.renderOptions)
+    const content = await d2.renderSVG(request)
 
     await fs.mkdir(path.dirname(outputPath), { recursive: true })
     await fs.writeFile(outputPath, content)
@@ -207,14 +218,21 @@ async function getD2BinaryVersion() {
   }
 }
 
+function getD2jsThemeID(theme: string) {
+  const themeID = Math.trunc(Number(theme))
+
+  if (Number.isNaN(themeID)) {
+    throw new TypeError(`Invalid theme '${theme}'. D2.js only supports theme IDs.`)
+  }
+
+  return themeID
+}
+
 async function getD2jsFont(font: D2Font, root: URL, fontPath: string): Promise<Uint8Array> {
   const cachedFont = jsFonts.get(font)
   if (cachedFont) return cachedFont
 
-  const buffer = await fs.readFile(path.join(url.fileURLToPath(root), fontPath))
-
-  // Necessary when crossing the JS/WASM boundary.
-  const jsFont = [...buffer] as unknown as Uint8Array
+  const jsFont = await fs.readFile(path.join(url.fileURLToPath(root), fontPath))
   jsFonts.set(font, jsFont)
 
   return jsFont

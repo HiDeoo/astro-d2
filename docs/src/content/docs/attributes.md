@@ -47,6 +47,22 @@ x -> y
 ```
 ````
 
+### `sequenceWidth`
+
+**Example**: [Sequence width attribute](/examples/attributes/sequence-width/)
+
+The maximum width (in pixels), including the [padding](#pad), that a [sequence diagram](https://d2lang.com/tour/sequence-diagrams/#fit-a-column) should fit in by wrapping message labels and notes.
+This attribute only applies to diagrams using `layout: sequence` at the root.
+
+````md title="src/content/docs/example.md" "sequenceWidth=500"
+```d2 sequenceWidth=500
+layout: sequence
+
+Alice -> Bob: What should I use to create diagrams in my Astro project?
+Bob -> Alice: The Astro D2 integration
+```
+````
+
 ### `theme`
 
 **Example**: [Theme attribute](/examples/attributes/theme/)
@@ -126,6 +142,7 @@ layers: {
 **Example**: [Animate interval attribute](/examples/attributes/animate-interval/)
 
 When specified, the diagram will package multiple boards as 1 SVG which transitions through each board at the specified interval (in milliseconds).
+A [progress bar](https://d2lang.com/tour/animation/#playback-progress) is displayed at the bottom of the diagram by default and can be hidden by setting `animate-progress` to `false` in the `d2-config` variable of the diagram.
 
 ````md title="src/content/docs/example.md" "animateInterval=1000"
 ```d2 animateInterval=1000
@@ -134,6 +151,24 @@ x -> y
 layers: {
   numbers: {
     1 -> 2
+  }
+}
+```
+````
+
+### `animateDuration`
+
+**Example**: [Animate duration attribute](/examples/attributes/animate-duration/)
+
+The duration (in milliseconds) of each transition between boards when using the [`animateInterval` attribute](#animateinterval).
+
+````md title="src/content/docs/example.md" "animateDuration=500"
+```d2 animateInterval=1000 animateDuration=500
+x.style.opacity: 0.1
+
+steps: {
+  1: {
+    x.style.opacity: 1
   }
 }
 ```

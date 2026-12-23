@@ -17,11 +17,9 @@ svg.raw = TestD2Svg
 vi.mock(import('@d2lang/d2'), () => {
   const D2 = vi.fn()
   // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-  D2.prototype.compile = vi.fn().mockResolvedValue({})
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
   D2.prototype.dispose = vi.fn().mockResolvedValue(undefined)
   // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-  D2.prototype.render = vi.fn().mockImplementation(() => svg.raw)
+  D2.prototype.renderSVG = vi.fn().mockImplementation(() => svg.raw)
   return { D2 }
 })
 
@@ -190,6 +188,19 @@ ${TestDefaultDiagram}
       expectD2jsToNotHaveBeenCalledWithOption('darkThemeID')
     })
 
+    test('throws when using a theme name', async () => {
+      await expect(
+        transformMd(`\`\`\`d2 theme=terminal
+${TestDefaultDiagram}
+\`\`\`
+`),
+      ).rejects.toThrowErrorMatchingInlineSnapshot(`
+        [AstroUserError: Failed to generate the D2 diagram at 1:1.
+
+        Invalid theme 'terminal'. D2.js only supports theme IDs.]
+      `)
+    })
+
     test('uses the `sketch` attribute if specified', async () => {
       await transformMd(`\`\`\`d2 sketch=true
 ${TestDefaultDiagram}
@@ -266,6 +277,25 @@ ${TestDefaultDiagram}
 `)
 
       expectD2jsToHaveBeenCalledWithOption('animateInterval', 1000)
+    })
+
+    test('uses the `animateDuration` attribute if specified', async () => {
+      await transformMd(`\`\`\`d2 animateInterval=1000 animateDuration=500
+${TestDefaultDiagram}
+\`\`\`
+`)
+
+      expectD2jsToHaveBeenCalledWithOption('animateInterval', 1000)
+      expectD2jsToHaveBeenCalledWithOption('animateDuration', 500)
+    })
+
+    test('uses the `sequenceWidth` attribute if specified', async () => {
+      await transformMd(`\`\`\`d2 sequenceWidth=500
+${TestDefaultDiagram}
+\`\`\`
+`)
+
+      expectD2jsToHaveBeenCalledWithOption('sequenceWidth', 500)
     })
 
     test('uses the `target` attribute if specified', async () => {
@@ -509,8 +539,7 @@ test('reuses a single D2 instance', async () => {
   ])
 
   expect(D2).toHaveBeenCalledTimes(1)
-  expect(d2.compile).toHaveBeenCalledTimes(2)
-  expect(d2.render).toHaveBeenCalledTimes(2)
+  expect(d2.renderSVG).toHaveBeenCalledTimes(2)
   expect(d2.dispose).not.toHaveBeenCalled()
 
   await disposeD2js(config)
@@ -527,8 +556,7 @@ test('reuses a single D2 instance', async () => {
 })
 
 function expectD2jsToHaveBeenCalledTimes(times: number) {
-  expect(d2.compile).toHaveBeenCalledTimes(times)
-  expect(d2.render).toHaveBeenCalledTimes(times)
+  expect(d2.renderSVG).toHaveBeenCalledTimes(times)
 }
 
 function expectD2jsToHaveBeenNthCalledWith(
@@ -546,12 +574,13 @@ function expectD2jsToHaveBeenNthCalledWith(
       : new URL(`public/${config.output}/tests/index-${diagramIndex}.svg`, import.meta.url),
   )
 
-  expect(d2.compile).toHaveBeenNthCalledWith(nth, {
+  expect(d2.renderSVG).toHaveBeenNthCalledWith(nth, {
     fs: { [path]: input },
     inputPath: path,
     options: {
       darkThemeID: Math.trunc(Number(config.theme.dark || '-1')),
       layout: config.layout,
+      layoutCache: true,
       pad: config.pad,
       sketch: config.sketch,
       themeID: Math.trunc(Number(config.theme.default)),
@@ -568,7 +597,7 @@ function expectD2jsToHaveBeenCalledWithOption(name: keyof CompileOptions, value:
 }
 
 function getD2jsCompileOptions() {
-  const request = vi.mocked(d2.compile).mock.lastCall?.[0]
+  const request = vi.mocked(d2.renderSVG).mock.lastCall?.[0]
 
   assert(request !== undefined && typeof request !== 'string', 'Expected a compile request object.')
   assert(request.options !== undefined, 'Expected request compile options.')
