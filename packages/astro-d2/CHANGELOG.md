@@ -1,5 +1,25 @@
 # astro-d2
 
+## 0.16.0
+
+### Minor Changes
+
+- [#79](https://github.com/HiDeoo/astro-d2/pull/79) [`b95d8a0`](https://github.com/HiDeoo/astro-d2/commit/b95d8a09e50cffd2641ad0ebd42fd98a2fbb0983) Thanks [@HiDeoo](https://github.com/HiDeoo)! - Updates [D2.js](https://www.npmjs.com/package/@d2lang/d2) to v0.5.0 based on [D2 v0.12.0](https://github.com/d2lang/d2/releases/tag/v0.12.0).
+
+  ⚠️ **Potentially breaking change:** When using the `experimental.useD2js` configuration option, the appearance and dimensions of your diagrams may change. See the [D2 changelog](https://github.com/d2lang/d2/releases) for all the changes since D2 v0.9.0.
+
+- [#79](https://github.com/HiDeoo/astro-d2/pull/79) [`b95d8a0`](https://github.com/HiDeoo/astro-d2/commit/b95d8a09e50cffd2641ad0ebd42fd98a2fbb0983) Thanks [@HiDeoo](https://github.com/HiDeoo)! - Adds a new `animateDuration` code fence attribute to define the duration (in milliseconds) of each transition between boards when using the `animateInterval` attribute.
+
+  When using the D2 binary, this attribute requires D2 v0.10.0 or later.
+
+- [#79](https://github.com/HiDeoo/astro-d2/pull/79) [`b95d8a0`](https://github.com/HiDeoo/astro-d2/commit/b95d8a09e50cffd2641ad0ebd42fd98a2fbb0983) Thanks [@HiDeoo](https://github.com/HiDeoo)! - Adds a new `sequenceWidth` code fence attribute to define the maximum width (in pixels) that a sequence diagram using `layout: sequence` should fit in by wrapping message labels and notes.
+
+  When using the D2 binary, this attribute requires D2 v0.12.0 or later.
+
+### Patch Changes
+
+- [#79](https://github.com/HiDeoo/astro-d2/pull/79) [`b95d8a0`](https://github.com/HiDeoo/astro-d2/commit/b95d8a09e50cffd2641ad0ebd42fd98a2fbb0983) Thanks [@HiDeoo](https://github.com/HiDeoo)! - Fixes the position of invalid diagrams in error messages when using the Sätteri Markdown processor.
+
 ## 0.15.0
 
 ### Minor Changes
