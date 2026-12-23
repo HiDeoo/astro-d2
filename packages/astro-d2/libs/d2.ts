@@ -225,10 +225,7 @@ async function getD2jsFont(font: D2Font, root: URL, fontPath: string): Promise<U
   const cachedFont = jsFonts.get(font)
   if (cachedFont) return cachedFont
 
-  const buffer = await fs.readFile(path.join(url.fileURLToPath(root), fontPath))
-
-  // Necessary when crossing the JS/WASM boundary.
-  const jsFont = [...buffer] as unknown as Uint8Array
+  const jsFont = await fs.readFile(path.join(url.fileURLToPath(root), fontPath))
   jsFonts.set(font, jsFont)
 
   return jsFont
