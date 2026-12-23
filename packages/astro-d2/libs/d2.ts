@@ -130,6 +130,7 @@ async function generateD2jsDiagram(
   try {
     const options: CompileOptions = {
       layout: attributes.layout ?? config.layout,
+      layoutCache: true,
       pad: attributes.pad ?? config.pad,
       sketch: (attributes.sketch === 'true' ? true : attributes.sketch) ?? config.sketch,
       themeID: getD2jsThemeID(attributes.theme ?? config.theme.default),

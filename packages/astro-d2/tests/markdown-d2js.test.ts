@@ -580,6 +580,7 @@ function expectD2jsToHaveBeenNthCalledWith(
     options: {
       darkThemeID: Math.trunc(Number(config.theme.dark || '-1')),
       layout: config.layout,
+      layoutCache: true,
       pad: config.pad,
       sketch: config.sketch,
       themeID: Math.trunc(Number(config.theme.default)),
