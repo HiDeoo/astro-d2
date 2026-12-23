@@ -11,7 +11,7 @@ The Astro D2 integration can be used to create [advanced diagrams](https://d2lan
 network: {
   cell tower: {
     satellites: {
-      shape: stored_data
+      shape: stored-data
       style.multiple: true
     }
 
@@ -60,7 +60,7 @@ The above code block taken from the [D2 documentation](https://d2lang.com/tour/i
 network: {
   cell tower: {
     satellites: {
-      shape: stored_data
+      shape: stored-data
       style.multiple: true
     }
 

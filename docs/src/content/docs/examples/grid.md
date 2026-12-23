@@ -8,7 +8,7 @@ The Astro D2 integration can be used to create [grid diagrams](https://d2lang.co
 
 ````md title="src/content/docs/example.md"
 ```d2
-grid-columns: 3
+layout: grid {columns: 3}
 Astro
 Starlight
 Studio {
@@ -20,7 +20,7 @@ Studio {
 The above code block will be rendered as the following diagram:
 
 ```d2
-grid-columns: 3
+layout: grid {columns: 3}
 Astro
 Starlight
 Studio {
