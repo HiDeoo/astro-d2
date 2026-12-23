@@ -139,6 +139,24 @@ layers: {
 ```
 ````
 
+### `animateDuration`
+
+**Example**: [Animate duration attribute](/examples/attributes/animate-duration/)
+
+The duration (in milliseconds) of each transition between boards when using the [`animateInterval` attribute](#animateinterval).
+
+````md title="src/content/docs/example.md" "animateDuration=500"
+```d2 animateInterval=1000 animateDuration=500
+x.style.opacity: 0.1
+
+steps: {
+  1: {
+    x.style.opacity: 1
+  }
+}
+```
+````
+
 ### `layout`
 
 **Example**: [Layout attribute](/examples/attributes/layout/)

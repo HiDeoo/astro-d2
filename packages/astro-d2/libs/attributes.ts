@@ -3,6 +3,10 @@ import { z } from 'astro/zod'
 export const AttributesSchema = z
   .object({
     /**
+     * The duration (in milliseconds) of each transition between boards when using the `animateInterval` attribute.
+     */
+    animateDuration: z.string().optional(),
+    /**
      * When specified, the diagram will package multiple boards as 1 SVG which transitions through each board at the
      * specified interval (in milliseconds).
      */

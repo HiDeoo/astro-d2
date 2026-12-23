@@ -264,6 +264,16 @@ ${TestDefaultDiagram}
     expectD2ToHaveBeenCalledWithArg('--animate-interval=1000')
   })
 
+  test('uses the `animateDuration` attribute if specified', async () => {
+    await transformMd(`\`\`\`d2 animateInterval=1000 animateDuration=500
+${TestDefaultDiagram}
+\`\`\`
+`)
+
+    expectD2ToHaveBeenCalledWithArg('--animate-interval=1000')
+    expectD2ToHaveBeenCalledWithArg('--animate-duration=500')
+  })
+
   test('uses the `target` attribute if specified', async () => {
     await transformMd(`\`\`\`d2 target=test
 ${TestDefaultDiagram}
