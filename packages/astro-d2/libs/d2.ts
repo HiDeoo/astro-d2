@@ -128,11 +128,11 @@ async function generateD2jsDiagram(
       layout: attributes.layout ?? config.layout,
       pad: attributes.pad ?? config.pad,
       sketch: (attributes.sketch === 'true' ? true : attributes.sketch) ?? config.sketch,
-      themeID: Math.trunc(Number(attributes.theme ?? config.theme.default)),
+      themeID: getD2jsThemeID(attributes.theme ?? config.theme.default),
     }
 
     const darkTheme = attributes.darkTheme ?? config.theme.dark
-    if (darkTheme !== false) options.darkThemeID = Math.trunc(Number(darkTheme))
+    if (darkTheme !== false) options.darkThemeID = getD2jsThemeID(darkTheme)
 
     if (attributes.animateInterval) options.animateInterval = Math.trunc(Number(attributes.animateInterval))
     if (attributes.animateDuration) options.animateDuration = Math.trunc(Number(attributes.animateDuration))
@@ -210,6 +210,16 @@ async function getD2BinaryVersion() {
   } catch (error) {
     throw new Error('Failed to get D2 version.', { cause: error })
   }
+}
+
+function getD2jsThemeID(theme: string) {
+  const themeID = Math.trunc(Number(theme))
+
+  if (Number.isNaN(themeID)) {
+    throw new TypeError(`Invalid theme '${theme}'. D2.js only supports theme IDs.`)
+  }
+
+  return themeID
 }
 
 async function getD2jsFont(font: D2Font, root: URL, fontPath: string): Promise<Uint8Array> {

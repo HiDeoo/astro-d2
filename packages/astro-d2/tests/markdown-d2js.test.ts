@@ -190,6 +190,19 @@ ${TestDefaultDiagram}
       expectD2jsToNotHaveBeenCalledWithOption('darkThemeID')
     })
 
+    test('throws when using a theme name', async () => {
+      await expect(
+        transformMd(`\`\`\`d2 theme=terminal
+${TestDefaultDiagram}
+\`\`\`
+`),
+      ).rejects.toThrowErrorMatchingInlineSnapshot(`
+        [AstroUserError: Failed to generate the D2 diagram at 1:1.
+
+        Invalid theme 'terminal'. D2.js only supports theme IDs.]
+      `)
+    })
+
     test('uses the `sketch` attribute if specified', async () => {
       await transformMd(`\`\`\`d2 sketch=true
 ${TestDefaultDiagram}
