@@ -126,6 +126,7 @@ layers: {
 **Example**: [Animate interval attribute](/examples/attributes/animate-interval/)
 
 When specified, the diagram will package multiple boards as 1 SVG which transitions through each board at the specified interval (in milliseconds).
+A [progress bar](https://d2lang.com/tour/animation/#playback-progress) is displayed at the bottom of the diagram by default and can be hidden by setting `animate-progress` to `false` in the `d2-config` variable of the diagram.
 
 ````md title="src/content/docs/example.md" "animateInterval=1000"
 ```d2 animateInterval=1000
